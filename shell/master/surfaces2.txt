@@ -1,0 +1,13 @@
+sakura.cursor
+{
+mouseup0,head,system:finger
+mouseup1,ear,system:finger
+mouseup2,mouth,system:finger
+mouseup3,bust,system:finger
+mouseup4,hand,system:finger
+mouseup5,cuffs,system:finger
+}
+kero.cursor
+{
+mouseup0,kato,system:arrow
+}

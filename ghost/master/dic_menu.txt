@@ -1,0 +1,287 @@
+
+
+
+
+
+＊キャンセル
+：（０）……そう？
+＃メニュー
+
+
+
+＊zが押された
+＞OnTalk
+
+
+
+＊mが押された
+＞メニュー
+
+
+
+＊メニュー
+\c\b[2]\_q
+────────────────────────\n[half]
+\q[◆話を聞く頻度,トークインターバル]　\q[◆名乗る,ユーザ名変更]　\q[◆選択肢トーク可否,OnSelectTalkONOFF]\n[half]
+\q[◆話題選択,トーク種類設定]　　　\q[◆色調整,文字色設定]\n[half]
+\q[◆想定問答集,想定問答集]
+
+\q[◆なんでもないです,メニュー閉じる]（種明かし選択肢）\_q\_l[0,0]（OnConfigComment）
+
+＃　\q[◆話者切り替え時効果,OnScopeChangeCall]
+
+
+
+＊メニュー閉じる
+（OnConfigClose）
+
+
+
+＠OnConfigClose
+（when,（変数「入力受付中」の存在）==1,（ConfigClose1））（when,（変数「入力受付中SD」の存在）==1,（ConfigClose2））
+＠ConfigClose1
+\![close,inputbox,（入力受付中）]
+＠ConfigClose2
+（set,入力受付中SD,）
+
+
+
+＠OnConfigComment	（変数「ConfigComment」の存在）==1
+（ConfigComment）（set,ConfigComment,）
+＠OnConfigComment	（変数「ConfigComment」の存在）==0
+（カトメニューひとこと）
+
+
+
+＠カトメニューひとこと通常
+はいφ、何なりとお申し付けをφ。
+
+
+
+＠カトメニューひとこと	（変数「イベント抑止」の存在）==0
+はいφ、何なりとお申し付けをφ。
+＠カトメニューひとこと	（変数「イベント抑止」の存在）==1
+（when,（変数「えいぷりるふーる2014済」の存在）==1,（カトメニューひとこと通常）,（えいぷりる2014へとぶ））
+
+
+
+＠えいぷりる2014へとぶ
+\_a[aprilfool2014]お伝えしなければならないお話\_aがあります。
+
+
+
+＠種明かし選択肢	（count,（種明かし）,待機）==1
+　　　　　　　\q[◆秘密を聞く,答歌１]
+
+
+
+＠種明かし選択肢	（count,（種明かし）,待機）==0
+（nop,）
+
+
+
+＊rが押された
+（クイーンへ変更）\![change,ghost,スルー・ザ・ルッキン・グラス]
+
+
+
+＠トークインターバル.balloon_tooltip
+現在φ：（zen2han,（喋り間隔））
+＠文字色設定.balloon_tooltip
+歌などの文字色
+＠ユーザ名変更.balloon_tooltip
+名前変更
+＠OnScopeChangeCall.balloon_tooltip	（変数「スコープ切り換え時」の存在）==1
+現在φ：有り
+＠OnScopeChangeCall.balloon_tooltip	（変数「スコープ切り換え時」の存在）==0
+現在φ：無し
+＠OnSelectTalkONOFF.balloon_tooltip	（選択肢トーク可否フラグ）==1
+現在φ：許可
+＠OnSelectTalkONOFF.balloon_tooltip	（選択肢トーク可否フラグ）==0
+現在φ：不可
+
+
+
+＠喋り間隔入力箱
+（when、（Sender）==SSP、\![open,sliderinput,喋り間隔,-1,（zen2han,（erase,（OldTI）,秒））,0,600]、\![open,inputbox,喋り間隔,-1,（zen2han,（erase,（OldTI）,秒））]）
+
+＊トークインターバル
+＄OldTI	（喋り間隔）
+＄ConfigComment	スライダーの数字の単位は秒です。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔を教えてもらった
+＄空白	
+＞喋り間隔整数じゃないのでだめ	（vncall,is_digit,喋り間隔,integer）==0
+＞喋り間隔マイナスなのでだめ	（calc,（喋り間隔）<0）==1
+＞喋り間隔10秒以下はだめなのでだめ	（喋り間隔）<10
+＞喋り間隔沈黙	（喋り間隔）==0
+＄喋り間隔	（zen2han,（喋り間隔））秒
+＄OldTI	
+＄入力受付中	
+＄ConfigComment	（喋り間隔）ごとですね、了解いたしました。
+＞メニュー
+
+＊喋り間隔整数じゃないのでだめ
+＄ConfigComment	整数で入力してください。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔マイナスなのでだめ
+＄ConfigComment	マイナスの数字は入力できません。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔10秒以下はだめなのでだめ
+＄ConfigComment	9秒以下には設定できません、ご了承ください。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔入力を閉じられた
+＄喋り間隔	（OldTI）
+＄入力受付中	
+＞メニュー
+
+＊喋り間隔沈黙
+＄喋り間隔	０秒
+＄入力受付中	
+＄OldTI	
+＄ConfigComment	話す必要はない、ということですな。
+＞メニュー
+
+
+＊OnUserInput
+＄（Ｒ０）	（Ｒ１）
+＞（Ｒ０）を教えてもらった	（変数「入力受付中」の存在）==1
+
+＊OnUserInputCancel
+＞（Ｒ０）入力を閉じられた	（変数「入力受付中」の存在）==1
+
+
+＊ユーザ名変更
+：（OnConfigClose）あなたが、わたくしたちに呼ばれたい名前を教えてくださる？\w9
+：敬称は抜きでお願いいたします。\![open,inputbox,ユーザ名,-1,（ユーザ名）]\x\![raise,ユーザ名入力を閉じられた]
+＄入力受付中	ユーザ名
+
+＊ユーザ名入力を閉じられた
+＄入力受付中	
+＄ConfigComment	名前の変更を取りやめました。
+\![close,inputbox,ユーザ名]
+＞メニュー
+
+＊ユーザ名を教えてもらった
+＄入力受付中	
+＄ユーザ名	（vncall,KillTaboo,Ｒ１）
+＄カトユーザ名	（ユーザ名）殿
+：あなたのことを（ユーザ名）と呼べばいいのね。
+：（カトユーザ名）、ですな。
+
+\q[◆そうです,名前おけ]
+\q[◆殿はちょっと,殿えぬじ]
+
+＊名前おけ
+：覚えたわ。
+
+＊ユーザ名を空打ちされた
+＄ユーザ名	あなた
+＄カトユーザ名	あなた様
+：では、あなたのことはあなたと呼ぶわ。
+
+＊殿えぬじ
+＄カトユーザ名	（ユーザ名）様
+「殿」では問題がありますかな？\w9
+では、（カトユーザ名）とお呼びいたします。
+
+
+
+＊トーク種類設定
+＞トーク種類設定_可能なのが0個	（単語群「トーク判定ターゲット」の数）==0
+\c\b[2]\_qφ
+（t5解禁判定）
+（when、（トークm）==1、\__q[OnSelectTalk,m,0]\_u[0x2611]\__q、\__q[OnSelectTalk,m,1]\_u[0x2610]\__q） [世界] ‥‥‥ 世間話\n[half]
+（when、（トークo）==1、\__q[OnSelectTalk,o,0]\_u[0x2611]\__q、\__q[OnSelectTalk,o,1]\_u[0x2610]\__q） [寓話] ‥‥‥ うたをうたったり\n[half]φ
+（t4解禁判定）
+
+\q[◆もどる,メニュー]　\q[◆閉じる,script:\e]\_q
+
+＊トーク種類設定_可能なのが0個
+＄トークm	1
+（単語の追加、トーク判定ターゲット、m）（トーク種類設定）
+
+
+＠t4解禁判定	（count,（種明かし）,完了）==1
+\n（when、（トークe）==1、\__q[OnSelectTalk,e,0]\_u[0x2611]\__q、\__q[OnSelectTalk,e,1]\_u[0x2610]\__q） [永遠] ‥‥‥ いいんだよφ。
+＠t4解禁判定	（変数「種明かし」の存在）==0||（count,（種明かし）,完了）==0
+ 
+
+＠t5解禁判定	（変数「イベント抑止」の存在）==1
+（when、（トークr）==1、\__q[OnSelectTalk,r,0]\_u[0x2611]\__q、\__q[OnSelectTalk,r,1]\_u[0x2610]\__q） [再演] ‥‥‥ いつかみたゆめのかけら\n[half]
+＠t5解禁判定	（変数「イベント抑止」の存在）==0
+（when、（トークl）==1、\__q[OnSelectTalk,l,0]\_u[0x2611]\__q、\__q[OnSelectTalk,l,1]\_u[0x2610]\__q） [思索] ‥‥‥ とりとめのない考え事\n[half]
+
+＠OnSelectTalk.balloon_tooltip
+（文「（Ｒ２）」の数）個
+
+＊OnSelectTalk	（Ｒ１）==1
+＄トーク（Ｒ０）	（Ｒ１）
+（単語の追加、トーク判定ターゲット、（Ｒ０））（トーク種類設定）
+＊OnSelectTalk	（Ｒ１）==0
+＄トーク（Ｒ０）	（Ｒ１）
+（追加単語の削除、トーク判定ターゲット、（Ｒ０））（トーク種類設定）
+
+
+＊文字色設定
+：\_q＜斜体＞\f[color,（歌字R）,（歌字G）,（歌字B）]いまはこの色よφ。\f[color,default]＜／斜体＞
+
+\q[◆設定する,色ダイアログひらく]
+\q[◆もどる,メニュー]\_q
+
+＊色ダイアログひらく
+（OnConfigClose）\![enter,passivemode]\![open,dialog,color,--color=（歌字R） （歌字G） （歌字B）,--id=TextColor]
+＄入力受付中SD	TextColor
+
+＊OnSystemDialog
+＞On（Ｒ１）	（変数「入力受付中SD」の存在）==1
+＊OnSystemDialogCancel
+＞On（Ｒ１）Cancel	（変数「入力受付中SD」の存在）==1
+
+＊OnTextColor
+＄入力受付中SD	
+＄歌字R	（split、（Ｒ２）、,）
+＄歌字R	（Ｓ０）
+＄歌字G	（Ｓ１）
+＄歌字B	（Ｓ２）
+\![leave,passivemode]
+＞文字色設定
+
+＊OnTextColorCancel
+＄入力受付中SD	
+\![leave,passivemode]
+＞文字色設定
+
+
+＊OnScopeChangeCall	（変数「スコープ切り換え時」の存在）==1
+＄スコープ切り換え時	
+＄ConfigComment	話者切り換え時の半改行を無しに設定しました。
+＞メニュー
+＊OnScopeChangeCall	（変数「スコープ切り換え時」の存在）==0
+＄スコープ切り換え時	\n[half]
+＄ConfigComment	話者切り換え時の半改行を有りに設定しました。
+＞メニュー
+
+
+
+＊OnSelectTalkONOFF	（選択肢トーク可否フラグ）==0
+＄選択肢トーク可否フラグ	1
+＄ConfigComment	選択肢つきトークが出現します。
+＞メニュー
+＊OnSelectTalkONOFF	（選択肢トーク可否フラグ）==1
+＄選択肢トーク可否フラグ	0
+＄ConfigComment	選択肢つきトークを出現させません。
+＞メニュー
+

@@ -1,0 +1,146 @@
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃いんすこ
+
+＃-------- ssp以外（201410時点）
+＊OnInstallComplete
+＄インストール物種類	（vncall,KillTaboo,Ｒ０）
+＄インストール物名前	（vncall,KillTaboo,Ｒ１）
+\_q（インストール物名前） / （インストール物種類）\n[half]
+インストール完了いたしましたφ。\_q
+
+
+＃-------- ssp（201410時点）
+＊OnInstallCompleteEx
+＄インストール物種類	（vncall,KillTaboo,Ｒ０）
+＄インストール物名前	（vncall,KillTaboo,Ｒ１）
+＞（インストール物種類）インストール反応（インストール物名前）
+＞（インストール物種類）インストール反応汎用
+\b[2]\_q（インストール物名前） / （インストール物種類）
+インストール完了いたしましたφ。φ
+（インストール後どうするか）\_q
+
+
+＠インストール後どうするか	（compare,（インストール物種類）,ghost）==1
+\nいかがなされますかφ？\n\n[half]\q[◆切り替え,インストール後切り替えるよ]\n\q[◆呼び出し,インストール後呼び出すよ]\n\q[◆そのまま,script:\e]
+
+＠インストール後どうするか	（compare,（インストール物種類）,shell）==1
+\nいかがなされますかφ？\n\n[half]\q[◆切り替え,インストール後切り替えるよ]\n\q[◆そのまま,script:\e]
+
+＠インストール後どうするか	（compare,（インストール物種類）,balloon）==1
+\nいかがなされますかφ？\n\n[half]\q[◆切り替え,インストール後切り替えるよ]\n\q[◆そのまま,script:\e]
+
+＠インストール後どうするか	（when,（calc,（compare,（インストール物種類）,ghost）+（compare,（インストール物種類）,shell）+（compare,（インストール物種類）,balloon））==0,1,0）==1
+（nop,）
+
+
+＊インストール後切り替えるよ
+ではそのように。\![change,（インストール物種類）,lastinstalled]
+＊インストール後呼び出すよ
+ではそのように。\![call,ghost,lastinstalled]
+
+
+
+＊OnInstallFailure
+\_qインストールに失敗いたしましたφ。
+原因は「（Ｒ０）」ですφ。\_q
+
+＊OnInstallRefuse
+\_qそのファイルの対象は『（vncall,KillTaboo,Ｒ０）』ですφ。\n[half]
+我々ではありませんφ。\_q
+
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃開発関係
+
+＊OnUpdatedataCreating
+アップデートファイル作成、開始いたします。
+
+＊OnUpdatedataCreated
+アップデートファイル作成、完了いたしました。
+
+＃（Ｒ０）＝名前、（Ｒ１）＝ファイル名、（Ｒ２）＝識別子
+
+＊OnNarCreating
+Narアーカイブ作成、開始いたします。
+
+＊OnNarCreated
+Narアーカイブ作成、完了いたしました。
+
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃時計合わせ
+
+＊OnSNTPBegin
+おや、時計がずれていますかな？
+
+＊OnSNTPCompare
+\0\s[25]\1接続いたします。
+＞時計のずれが（Ｒ３）秒
+＞合わせる
+
+＊合わせる
+\6
+
+＊時計のずれが0秒
+……狂いはございませんね。
+
+＊OnSNTPCorrect
+時計を合わせました。
+
+＊OnSNTPFailure
+時計合わせに失敗いたしました。
+
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃他
+
+＊OnKeyPress
+＞（Ｒ０）が押された
+
+＊OnNetworkHeavy
+\0\s[25]\1回路の循環が滞っているようでございます……
+
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃ねとわく
+＃Ready/Complete/Failure時の（Ｒ０）リストは以下
+＃none/changed/timeout/md5 miss/404,403等ステータスコード
+＃SSPでは上記に加えfileio/readonly
+
+＊OnUpdateBegin
+\0\s[25]\1接続回路の更新を始めます。
+
+＊OnUpdateReady
+：（２５）よりよく繋がるために。
+
+＊OnUpdateComplete
+＞更新なし	（count,（Ｒ０）,none）
+＄ねとわく直後	1
+＞終了前処理
+
+＊ねとわく直後なので無言終了
+（窓閉じ）\![change,ghost,スルー・ザ・ルッキン・グラス]
+
+＊ねとわく後報告
+＄ねとわく直後	
+（窓開き）\1……更新いたしました。
+
+\q[◆更新履歴φ（ブラウザ開く）,更新履歴オープン]
+\q[◆とじる,script:\e]
+
+＊更新履歴オープン
+\![open,browser,http://lost-nd-xxx.hateblo.jp/category/%E3%82%B4%E3%83%BC%E3%82%B9%E3%83%88%E6%9B%B4%E6%96%B0%EF%BC%9A%E5%A5%B3%E7%8E%8B%E3%81%95%E3%81%BE]
+
+＊更新なし
+変更すべき箇所は特にありませんでした。
+
+＊OnUpdateFailure
+失敗、理由は「（Ｒ０）」のようです。
+
+
+
+＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃＃バルーンツールチップ
+
+＠balloon_tooltip
+（nop,（split,（Ｒ１）,（バイト値,1）））（call，（Ｓ０）.balloon_tooltip）

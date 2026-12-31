@@ -1,0 +1,17 @@
+charset,Shift_JIS
+
+craftman,lost_nd_xxx
+craftmanw,ろすえん
+craftmanurl,https://lnx.flop.jp/
+homeurl,https://lnx.flop.jp/ukgk/ghost/queen/
+
+name,スルー・ザ・ルッキン・グラス
+type,ghost
+
+sakura.name,クイーン
+kero.name,カトリーナ
+
+shiori,satori.dll
+icon,queen.ico
+
+seriko.alignmenttodesktop,free

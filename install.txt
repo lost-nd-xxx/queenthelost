@@ -1,0 +1,5 @@
+charset,Shift_JIS
+type,ghost
+name,スルー・ザ・ルッキン・グラス
+directory,queenthelost
+refresh,0
