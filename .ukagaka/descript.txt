@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,スルー・ザ・ルッキン・グラス
+uuid,JuZ4nFAUtpR9exChaNkp2w==
+sakura.name,クイーン
+kero.name,カトリーナ
+has_terms,0
+craftman,ろすえん
+craftmanurl,https://lnx.flop.jp/
+homeurl,https://raw.githubusercontent.com/lost-nd-xxx/queenthelost/main/
+languages,Japanese
+tags,original

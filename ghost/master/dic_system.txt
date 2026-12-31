@@ -130,7 +130,7 @@ Narアーカイブ作成、完了いたしました。
 \q[◆とじる,script:\e]
 
 ＊更新履歴オープン
-\![open,browser,http://lost-nd-xxx.hateblo.jp/category/%E3%82%B4%E3%83%BC%E3%82%B9%E3%83%88%E6%9B%B4%E6%96%B0%EF%BC%9A%E5%A5%B3%E7%8E%8B%E3%81%95%E3%81%BE]
+\![open,browser,https://github.com/lost-nd-xxx/queenthelost/releases]
 
 ＊更新なし
 変更すべき箇所は特にありませんでした。
