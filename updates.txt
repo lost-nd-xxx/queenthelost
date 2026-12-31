@@ -7,7 +7,7 @@ file,for_developer.txtf163f6290d3b4374c09b83c648b69b18size=436date=2012-12-21
 file,ghost/master/descript.txt63a5b670f801577f930f90f3dbe2a667size=520date=2012-12-21T00:00:00
 file,ghost/master/dicAnchor.txtd9c1b6edce1414eb5d14ce568c5a30f7size=26621date=2012-12-21T00:00:00
 file,ghost/master/dic_Birthday.txt434b312173defadf23b589ef7e9a088dsize=4903date=2012-12-21T00:00:00
-file,ghost/master/dic_base.txt8c297c883383fd140dc38a9f8639a0bbsize=15331date=2012-12-21T00:00:00
+file,ghost/master/dic_base.txtfe48b1cafd0647d2b63f2da442e34cefsize=15475date=2012-12-21T00:00:00
 file,ghost/master/dic_change.txt2f76aab1aea6434ae94e7419601ce5a3size=979date=2012-12-21T00:00:00
 file,ghost/master/dic_days.txtf12494e46628a0de8e9d10d0daec262asize=10817date=2012-12-21T00:00:00
 file,ghost/master/dic_exposure.txt69c3b57e306e6d10dc40c6f47c07f5dfsize=10801date=2012-12-21T00:00:00
