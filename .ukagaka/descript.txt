@@ -9,4 +9,4 @@ craftman,ろすえん
 craftmanurl,https://lnx.flop.jp/
 homeurl,https://raw.githubusercontent.com/lost-nd-xxx/queenthelost/main/
 languages,Japanese
-tags,original
+tags,all-ages,original,female,fantasy
