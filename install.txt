@@ -1,5 +1,5 @@
-charset,Shift_JIS
+charset,UTF-8
 type,ghost
-name,スルー・ザ・ルッキン・グラス
+name,繧ｹ繝ｫ繝ｼ繝ｻ繧ｶ繝ｻ繝ｫ繝�繧ｭ繝ｳ繝ｻ繧ｰ繝ｩ繧ｹ
 directory,queenthelost
 refresh,0

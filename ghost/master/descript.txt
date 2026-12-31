@@ -1,15 +1,16 @@
-charset,Shift_JIS
+charset,UTF-8
+readme.charset,UTF-8
 
 craftman,lost_nd_xxx
-craftmanw,‚ë‚·‚¦‚ñ
+craftmanw,ã‚ã™ãˆã‚“
 craftmanurl,https://lnx.flop.jp/
 homeurl,https://lnx.flop.jp/ukgk/ghost/queen/
 
-name,ƒXƒ‹[EƒUEƒ‹ƒbƒLƒ“EƒOƒ‰ƒX
+name,ã‚¹ãƒ«ãƒ¼ãƒ»ã‚¶ãƒ»ãƒ«ãƒƒã‚­ãƒ³ãƒ»ã‚°ãƒ©ã‚¹
 type,ghost
 
-sakura.name,ƒNƒC[ƒ“
-kero.name,ƒJƒgƒŠ[ƒi
+sakura.name,ã‚¯ã‚¤ãƒ¼ãƒ³
+kero.name,ã‚«ãƒˆãƒªãƒ¼ãƒŠ
 
 shiori,satori.dll
 icon,queen.ico

@@ -1,53 +1,53 @@
 
-—username
-iƒ†[ƒU–¼j
+ï¼ username
+ï¼ˆãƒ¦ãƒ¼ã‚¶åï¼‰
 
-”caption‚Ævisible‚Ìw’è
+ï¼ƒcaptionã¨visibleã®æŒ‡å®š
 
-—sakura.recommendbuttoncaption
-§ìŠÖŒWƒŠƒ“ƒN(&P)
+ï¼ sakura.recommendbuttoncaption
+åˆ¶ä½œé–¢ä¿‚ãƒªãƒ³ã‚¯(&P)
 
-—sakura.portalbuttoncaption
-˜A—æ(&R)
+ï¼ sakura.portalbuttoncaption
+é€£çµ¡å…ˆ(&R)
 
-–sakura.portalsites
-”z•zŒ³‚Æ‚©
+ï¼Šsakura.portalsites
+é…å¸ƒå…ƒã¨ã‹
 
-–sakura.portalsites
-”z•zŒ³
+ï¼Šsakura.portalsites
+é…å¸ƒå…ƒ
 http://lnx.flop.jp/
 
-–sakura.portalsites
-ƒ[ƒ‹ƒtƒH[ƒ€
+ï¼Šsakura.portalsites
+ãƒ¡ãƒ¼ãƒ«ãƒ•ã‚©ãƒ¼ãƒ 
 http://lnx.flop.jp/form/postmail.html
 
-–sakura.portalsites
-•ÔMƒy[ƒW
+ï¼Šsakura.portalsites
+è¿”ä¿¡ãƒšãƒ¼ã‚¸
 http://lost-nd-xxx.hateblo.jp/category/%E3%81%8A%E3%81%B8%E3%82%93%E3%81%98
 
-–sakura.recommendsites
-‹UAI@—¢X^®”õ”ÇƒJƒXƒ^ƒ€
+ï¼Šsakura.recommendsites
+å½AIã€€é‡Œã€…ï¼æ•´å‚™ç­ã‚«ã‚¹ã‚¿ãƒ 
 
-–sakura.recommendsites
-®”õ”Ç -The Maintenance Shop-
+ï¼Šsakura.recommendsites
+æ•´å‚™ç­ -The Maintenance Shop-
 http://ms.shillest.net/
 
-–sakura.recommendsites
+ï¼Šsakura.recommendsites
 -
 
-–sakura.recommendsites
-ƒS[ƒXƒg‚Ì‚Ğ‚ÈŒ`
+ï¼Šsakura.recommendsites
+ã‚´ãƒ¼ã‚¹ãƒˆã®ã²ãªå½¢
 
-–sakura.recommendsites
-ƒS[ƒXƒgƒLƒbƒg
+ï¼Šsakura.recommendsites
+ã‚´ãƒ¼ã‚¹ãƒˆã‚­ãƒƒãƒˆ
 http://sgmh.sakura.ne.jp/tcg/kit/
 
-–sakura.recommendsites
+ï¼Šsakura.recommendsites
 -
 
-–sakura.recommendsites
-ƒVƒFƒ‹ìÒ‚É‚¹‚³‚Ü‚ÌƒTƒCƒg
+ï¼Šsakura.recommendsites
+ã‚·ã‚§ãƒ«ä½œè€…ã«ã›ã•ã¾ã®ã‚µã‚¤ãƒˆ
 
-–sakura.recommendsites
-‹V“TƒI[
+ï¼Šsakura.recommendsites
+å„€å…¸ã‚ªãƒ¼
 http://albireo.watson.jp/

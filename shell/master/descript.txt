@@ -1,8 +1,9 @@
-charset,Shift_JIS
+charset,UTF-8
+readme.charset,UTF-8
 type,shell
-name,ˆ¤‚·‚×‚«¸”s
+name,æ„›ã™ã¹ãå¤±æ•—
 craftman,nise
-craftmanw,‚É‚¹
+craftmanw,ã«ã›
 craftmanurl,http://albireo.watson.jp/
 
 menu.foreground.font.color.r,50

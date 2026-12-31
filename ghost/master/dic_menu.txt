@@ -3,285 +3,285 @@
 
 
 
-���L�����Z��
-�F�i�O�j�c�c�����H
-�����j���[
+＊キャンセル
+：（０）……そう？
+＃メニュー
 
 
 
-��z�������ꂽ
-��OnTalk
+＊zが押された
+＞OnTalk
 
 
 
-��m�������ꂽ
-�����j���[
+＊mが押された
+＞メニュー
 
 
 
-�����j���[
+＊メニュー
 \c\b[2]\_q
-������������������������������������������������\n[half]
-\q[���b�𕷂��p�x,�g�[�N�C���^�[�o��]�@\q[�������,���[�U���ύX]�@\q[���I�����g�[�N��,OnSelectTalkONOFF]\n[half]
-\q[���b��I��,�g�[�N��ސݒ�]�@�@�@\q[���F����,�����F�ݒ�]\n[half]
-\q[���z��ⓚ�W,�z��ⓚ�W]
+────────────────────────\n[half]
+\q[◆話を聞く頻度,トークインターバル]　\q[◆名乗る,ユーザ名変更]　\q[◆選択肢トーク可否,OnSelectTalkONOFF]\n[half]
+\q[◆話題選択,トーク種類設定]　　　\q[◆色調整,文字色設定]\n[half]
+\q[◆想定問答集,想定問答集]
 
-\q[���Ȃ�ł��Ȃ��ł�,���j���[����]�i�햾�����I�����j\_q\_l[0,0]�iOnConfigComment�j
+\q[◆なんでもないです,メニュー閉じる]（種明かし選択肢）\_q\_l[0,0]（OnConfigComment）
 
-���@\q[���b�Ґ؂�ւ�������,OnScopeChangeCall]
-
-
-
-�����j���[����
-�iOnConfigClose�j
+＃　\q[◆話者切り替え時効果,OnScopeChangeCall]
 
 
 
-��OnConfigClose
-�iwhen,�i�ϐ��u���͎�t���v�̑��݁j==1,�iConfigClose1�j�j�iwhen,�i�ϐ��u���͎�t��SD�v�̑��݁j==1,�iConfigClose2�j�j
-��ConfigClose1
-\![close,inputbox,�i���͎�t���j]
-��ConfigClose2
-�iset,���͎�t��SD,�j
+＊メニュー閉じる
+（OnConfigClose）
 
 
 
-��OnConfigComment	�i�ϐ��uConfigComment�v�̑��݁j==1
-�iConfigComment�j�iset,ConfigComment,�j
-��OnConfigComment	�i�ϐ��uConfigComment�v�̑��݁j==0
-�i�J�g���j���[�ЂƂ��Ɓj
+＠OnConfigClose
+（when,（変数「入力受付中」の存在）==1,（ConfigClose1））（when,（変数「入力受付中SD」の存在）==1,（ConfigClose2））
+＠ConfigClose1
+\![close,inputbox,（入力受付中）]
+＠ConfigClose2
+（set,入力受付中SD,）
 
 
 
-���J�g���j���[�ЂƂ��ƒʏ�
-�͂��ӁA���Ȃ�Ƃ��\���t�����ӁB
+＠OnConfigComment	（変数「ConfigComment」の存在）==1
+（ConfigComment）（set,ConfigComment,）
+＠OnConfigComment	（変数「ConfigComment」の存在）==0
+（カトメニューひとこと）
 
 
 
-���J�g���j���[�ЂƂ���	�i�ϐ��u�C�x���g�}�~�v�̑��݁j==0
-�͂��ӁA���Ȃ�Ƃ��\���t�����ӁB
-���J�g���j���[�ЂƂ���	�i�ϐ��u�C�x���g�}�~�v�̑��݁j==1
-�iwhen,�i�ϐ��u�����Ղ��Ӂ[��2014�ρv�̑��݁j==1,�i�J�g���j���[�ЂƂ��ƒʏ�j,�i�����Ղ��2014�ւƂԁj�j
+＠カトメニューひとこと通常
+はいφ、何なりとお申し付けをφ。
 
 
 
-�������Ղ��2014�ւƂ�
-\_a[aprilfool2014]���`�����Ȃ���΂Ȃ�Ȃ����b\_a������܂��B
+＠カトメニューひとこと	（変数「イベント抑止」の存在）==0
+はいφ、何なりとお申し付けをφ。
+＠カトメニューひとこと	（変数「イベント抑止」の存在）==1
+（when,（変数「えいぷりるふーる2014済」の存在）==1,（カトメニューひとこと通常）,（えいぷりる2014へとぶ））
 
 
 
-���햾�����I����	�icount,�i�햾�����j,�ҋ@�j==1
-�@�@�@�@�@�@�@\q[���閧�𕷂�,���̂P]
+＠えいぷりる2014へとぶ
+\_a[aprilfool2014]お伝えしなければならないお話\_aがあります。
 
 
 
-���햾�����I����	�icount,�i�햾�����j,�ҋ@�j==0
-�inop,�j
+＠種明かし選択肢	（count,（種明かし）,待機）==1
+　　　　　　　\q[◆秘密を聞く,答歌１]
 
 
 
-��r�������ꂽ
-�i�N�C�[���֕ύX�j\![change,ghost,�X���[�E�U�E���b�L���E�O���X]
+＠種明かし選択肢	（count,（種明かし）,待機）==0
+（nop,）
 
 
 
-���g�[�N�C���^�[�o��.balloon_tooltip
-���݃ӁF�izen2han,�i����Ԋu�j�j
-�������F�ݒ�.balloon_tooltip
-�̂Ȃǂ̕����F
-�����[�U���ύX.balloon_tooltip
-���O�ύX
-��OnScopeChangeCall.balloon_tooltip	�i�ϐ��u�X�R�[�v�؂芷�����v�̑��݁j==1
-���݃ӁF�L��
-��OnScopeChangeCall.balloon_tooltip	�i�ϐ��u�X�R�[�v�؂芷�����v�̑��݁j==0
-���݃ӁF����
-��OnSelectTalkONOFF.balloon_tooltip	�i�I�����g�[�N�ۃt���O�j==1
-���݃ӁF����
-��OnSelectTalkONOFF.balloon_tooltip	�i�I�����g�[�N�ۃt���O�j==0
-���݃ӁF�s��
+＊rが押された
+（クイーンへ変更）\![change,ghost,スルー・ザ・ルッキン・グラス]
 
 
 
-������Ԋu���͔�
-�iwhen�A�iSender�j==SSP�A\![open,sliderinput,����Ԋu,-1,�izen2han,�ierase,�iOldTI�j,�b�j�j,0,600]�A\![open,inputbox,����Ԋu,-1,�izen2han,�ierase,�iOldTI�j,�b�j�j]�j
-
-���g�[�N�C���^�[�o��
-��OldTI	�i����Ԋu�j
-��ConfigComment	�X���C�_�[�̐����̒P�ʂ͕b�ł��B
-�iOnConfigClose�j�i����Ԋu���͔��j
-�����͎�t��	����Ԋu
-�����j���[
-
-������Ԋu�������Ă������
-����	
-������Ԋu��������Ȃ��̂ł���	�ivncall,is_digit,����Ԋu,integer�j==0
-������Ԋu�}�C�i�X�Ȃ̂ł���	�icalc,�i����Ԋu�j<0�j==1
-������Ԋu10�b�ȉ��͂��߂Ȃ̂ł���	�i����Ԋu�j<10
-������Ԋu����	�i����Ԋu�j==0
-������Ԋu	�izen2han,�i����Ԋu�j�j�b
-��OldTI	
-�����͎�t��	
-��ConfigComment	�i����Ԋu�j���Ƃł��ˁA�����������܂����B
-�����j���[
-
-������Ԋu��������Ȃ��̂ł���
-��ConfigComment	�����œ��͂��Ă��������B
-�iOnConfigClose�j�i����Ԋu���͔��j
-�����͎�t��	����Ԋu
-�����j���[
-
-������Ԋu�}�C�i�X�Ȃ̂ł���
-��ConfigComment	�}�C�i�X�̐����͓��͂ł��܂���B
-�iOnConfigClose�j�i����Ԋu���͔��j
-�����͎�t��	����Ԋu
-�����j���[
-
-������Ԋu10�b�ȉ��͂��߂Ȃ̂ł���
-��ConfigComment	9�b�ȉ��ɂ͐ݒ�ł��܂���A���������������B
-�iOnConfigClose�j�i����Ԋu���͔��j
-�����͎�t��	����Ԋu
-�����j���[
-
-������Ԋu���͂����ꂽ
-������Ԋu	�iOldTI�j
-�����͎�t��	
-�����j���[
-
-������Ԋu����
-������Ԋu	�O�b
-�����͎�t��	
-��OldTI	
-��ConfigComment	�b���K�v�͂Ȃ��A�Ƃ������Ƃł��ȁB
-�����j���[
-
-
-��OnUserInput
-���i�q�O�j	�i�q�P�j
-���i�q�O�j�������Ă������	�i�ϐ��u���͎�t���v�̑��݁j==1
-
-��OnUserInputCancel
-���i�q�O�j���͂����ꂽ	�i�ϐ��u���͎�t���v�̑��݁j==1
-
-
-�����[�U���ύX
-�F�iOnConfigClose�j���Ȃ����A�킽���������ɌĂ΂ꂽ�����O�������Ă�������H\w9
-�F�h�͔̂����ł��肢�������܂��B\![open,inputbox,���[�U��,-1,�i���[�U���j]\x\![raise,���[�U�����͂����ꂽ]
-�����͎�t��	���[�U��
-
-�����[�U�����͂����ꂽ
-�����͎�t��	
-��ConfigComment	���O�̕ύX������߂܂����B
-\![close,inputbox,���[�U��]
-�����j���[
-
-�����[�U���������Ă������
-�����͎�t��	
-�����[�U��	�ivncall,KillTaboo,�q�P�j
-���J�g���[�U��	�i���[�U���j�a
-�F���Ȃ��̂��Ƃ��i���[�U���j�ƌĂׂ΂����̂ˁB
-�F�i�J�g���[�U���j�A�ł��ȁB
-
-\q[�������ł�,���O����]
-\q[���a�͂������,�a���ʂ�]
-
-�����O����
-�F�o������B
-
-�����[�U������ł����ꂽ
-�����[�U��	���Ȃ�
-���J�g���[�U��	���Ȃ��l
-�F�ł́A���Ȃ��̂��Ƃ͂��Ȃ��ƌĂԂ�B
-
-���a���ʂ�
-���J�g���[�U��	�i���[�U���j�l
-�u�a�v�ł͖�肪����܂����ȁH\w9
-�ł́A�i�J�g���[�U���j�Ƃ��Ăт������܂��B
+＠トークインターバル.balloon_tooltip
+現在φ：（zen2han,（喋り間隔））
+＠文字色設定.balloon_tooltip
+歌などの文字色
+＠ユーザ名変更.balloon_tooltip
+名前変更
+＠OnScopeChangeCall.balloon_tooltip	（変数「スコープ切り換え時」の存在）==1
+現在φ：有り
+＠OnScopeChangeCall.balloon_tooltip	（変数「スコープ切り換え時」の存在）==0
+現在φ：無し
+＠OnSelectTalkONOFF.balloon_tooltip	（選択肢トーク可否フラグ）==1
+現在φ：許可
+＠OnSelectTalkONOFF.balloon_tooltip	（選択肢トーク可否フラグ）==0
+現在φ：不可
 
 
 
-���g�[�N��ސݒ�
-���g�[�N��ސݒ�_�\�Ȃ̂�0��	�i�P��Q�u�g�[�N����^�[�Q�b�g�v�̐��j==0
-\c\b[2]\_q��
-�it5���֔���j
-�iwhen�A�i�g�[�Nm�j==1�A\__q[OnSelectTalk,m,0]\_u[0x2611]\__q�A\__q[OnSelectTalk,m,1]\_u[0x2610]\__q�j [���E] �d�d�d ���Ԙb\n[half]
-�iwhen�A�i�g�[�No�j==1�A\__q[OnSelectTalk,o,0]\_u[0x2611]\__q�A\__q[OnSelectTalk,o,1]\_u[0x2610]\__q�j [���b] �d�d�d ����������������\n[half]��
-�it4���֔���j
+＠喋り間隔入力箱
+（when、（Sender）==SSP、\![open,sliderinput,喋り間隔,-1,（zen2han,（erase,（OldTI）,秒））,0,600]、\![open,inputbox,喋り間隔,-1,（zen2han,（erase,（OldTI）,秒））]）
 
-\q[�����ǂ�,���j���[]�@\q[������,script:\e]\_q
+＊トークインターバル
+＄OldTI	（喋り間隔）
+＄ConfigComment	スライダーの数字の単位は秒です。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
 
-���g�[�N��ސݒ�_�\�Ȃ̂�0��
-���g�[�Nm	1
-�i�P��̒ǉ��A�g�[�N����^�[�Q�b�g�Am�j�i�g�[�N��ސݒ�j
+＊喋り間隔を教えてもらった
+＄空白	
+＞喋り間隔整数じゃないのでだめ	（vncall,is_digit,喋り間隔,integer）==0
+＞喋り間隔マイナスなのでだめ	（calc,（喋り間隔）<0）==1
+＞喋り間隔10秒以下はだめなのでだめ	（喋り間隔）<10
+＞喋り間隔沈黙	（喋り間隔）==0
+＄喋り間隔	（zen2han,（喋り間隔））秒
+＄OldTI	
+＄入力受付中	
+＄ConfigComment	（喋り間隔）ごとですね、了解いたしました。
+＞メニュー
+
+＊喋り間隔整数じゃないのでだめ
+＄ConfigComment	整数で入力してください。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔マイナスなのでだめ
+＄ConfigComment	マイナスの数字は入力できません。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔10秒以下はだめなのでだめ
+＄ConfigComment	9秒以下には設定できません、ご了承ください。
+（OnConfigClose）（喋り間隔入力箱）
+＄入力受付中	喋り間隔
+＞メニュー
+
+＊喋り間隔入力を閉じられた
+＄喋り間隔	（OldTI）
+＄入力受付中	
+＞メニュー
+
+＊喋り間隔沈黙
+＄喋り間隔	０秒
+＄入力受付中	
+＄OldTI	
+＄ConfigComment	話す必要はない、ということですな。
+＞メニュー
 
 
-��t4���֔���	�icount,�i�햾�����j,�����j==1
-\n�iwhen�A�i�g�[�Ne�j==1�A\__q[OnSelectTalk,e,0]\_u[0x2611]\__q�A\__q[OnSelectTalk,e,1]\_u[0x2610]\__q�j [�i��] �d�d�d �����񂾂�ӁB
-��t4���֔���	�i�ϐ��u�햾�����v�̑��݁j==0||�icount,�i�햾�����j,�����j==0
+＊OnUserInput
+＄（Ｒ０）	（Ｒ１）
+＞（Ｒ０）を教えてもらった	（変数「入力受付中」の存在）==1
+
+＊OnUserInputCancel
+＞（Ｒ０）入力を閉じられた	（変数「入力受付中」の存在）==1
+
+
+＊ユーザ名変更
+：（OnConfigClose）あなたが、わたくしたちに呼ばれたい名前を教えてくださる？\w9
+：敬称は抜きでお願いいたします。\![open,inputbox,ユーザ名,-1,（ユーザ名）]\x\![raise,ユーザ名入力を閉じられた]
+＄入力受付中	ユーザ名
+
+＊ユーザ名入力を閉じられた
+＄入力受付中	
+＄ConfigComment	名前の変更を取りやめました。
+\![close,inputbox,ユーザ名]
+＞メニュー
+
+＊ユーザ名を教えてもらった
+＄入力受付中	
+＄ユーザ名	（vncall,KillTaboo,Ｒ１）
+＄カトユーザ名	（ユーザ名）殿
+：あなたのことを（ユーザ名）と呼べばいいのね。
+：（カトユーザ名）、ですな。
+
+\q[◆そうです,名前おけ]
+\q[◆殿はちょっと,殿えぬじ]
+
+＊名前おけ
+：覚えたわ。
+
+＊ユーザ名を空打ちされた
+＄ユーザ名	あなた
+＄カトユーザ名	あなた様
+：では、あなたのことはあなたと呼ぶわ。
+
+＊殿えぬじ
+＄カトユーザ名	（ユーザ名）様
+「殿」では問題がありますかな？\w9
+では、（カトユーザ名）とお呼びいたします。
+
+
+
+＊トーク種類設定
+＞トーク種類設定_可能なのが0個	（単語群「トーク判定ターゲット」の数）==0
+\c\b[2]\_qφ
+（t5解禁判定）
+（when、（トークm）==1、\__q[OnSelectTalk,m,0]\_u[0x2611]\__q、\__q[OnSelectTalk,m,1]\_u[0x2610]\__q） [世界] ‥‥‥ 世間話\n[half]
+（when、（トークo）==1、\__q[OnSelectTalk,o,0]\_u[0x2611]\__q、\__q[OnSelectTalk,o,1]\_u[0x2610]\__q） [寓話] ‥‥‥ うたをうたったり\n[half]φ
+（t4解禁判定）
+
+\q[◆もどる,メニュー]　\q[◆閉じる,script:\e]\_q
+
+＊トーク種類設定_可能なのが0個
+＄トークm	1
+（単語の追加、トーク判定ターゲット、m）（トーク種類設定）
+
+
+＠t4解禁判定	（count,（種明かし）,完了）==1
+\n（when、（トークe）==1、\__q[OnSelectTalk,e,0]\_u[0x2611]\__q、\__q[OnSelectTalk,e,1]\_u[0x2610]\__q） [永遠] ‥‥‥ いいんだよφ。
+＠t4解禁判定	（変数「種明かし」の存在）==0||（count,（種明かし）,完了）==0
  
 
-��t5���֔���	�i�ϐ��u�C�x���g�}�~�v�̑��݁j==1
-�iwhen�A�i�g�[�Nr�j==1�A\__q[OnSelectTalk,r,0]\_u[0x2611]\__q�A\__q[OnSelectTalk,r,1]\_u[0x2610]\__q�j [�ĉ�] �d�d�d �����݂���߂̂�����\n[half]
-��t5���֔���	�i�ϐ��u�C�x���g�}�~�v�̑��݁j==0
-�iwhen�A�i�g�[�Nl�j==1�A\__q[OnSelectTalk,l,0]\_u[0x2611]\__q�A\__q[OnSelectTalk,l,1]\_u[0x2610]\__q�j [�v��] �d�d�d �Ƃ�Ƃ߂̂Ȃ��l����\n[half]
+＠t5解禁判定	（変数「イベント抑止」の存在）==1
+（when、（トークr）==1、\__q[OnSelectTalk,r,0]\_u[0x2611]\__q、\__q[OnSelectTalk,r,1]\_u[0x2610]\__q） [再演] ‥‥‥ いつかみたゆめのかけら\n[half]
+＠t5解禁判定	（変数「イベント抑止」の存在）==0
+（when、（トークl）==1、\__q[OnSelectTalk,l,0]\_u[0x2611]\__q、\__q[OnSelectTalk,l,1]\_u[0x2610]\__q） [思索] ‥‥‥ とりとめのない考え事\n[half]
 
-��OnSelectTalk.balloon_tooltip
-�i���u�i�q�Q�j�v�̐��j��
+＠OnSelectTalk.balloon_tooltip
+（文「（Ｒ２）」の数）個
 
-��OnSelectTalk	�i�q�P�j==1
-���g�[�N�i�q�O�j	�i�q�P�j
-�i�P��̒ǉ��A�g�[�N����^�[�Q�b�g�A�i�q�O�j�j�i�g�[�N��ސݒ�j
-��OnSelectTalk	�i�q�P�j==0
-���g�[�N�i�q�O�j	�i�q�P�j
-�i�ǉ��P��̍폜�A�g�[�N����^�[�Q�b�g�A�i�q�O�j�j�i�g�[�N��ސݒ�j
+＊OnSelectTalk	（Ｒ１）==1
+＄トーク（Ｒ０）	（Ｒ１）
+（単語の追加、トーク判定ターゲット、（Ｒ０））（トーク種類設定）
+＊OnSelectTalk	（Ｒ１）==0
+＄トーク（Ｒ０）	（Ｒ１）
+（追加単語の削除、トーク判定ターゲット、（Ｒ０））（トーク種類設定）
 
 
-�������F�ݒ�
-�F\_q���Ά�\f[color,�i�̎�R�j,�i�̎�G�j,�i�̎�B�j]���܂͂��̐F��ӁB\f[color,default]���^�Ά�
+＊文字色設定
+：\_q＜斜体＞\f[color,（歌字R）,（歌字G）,（歌字B）]いまはこの色よφ。\f[color,default]＜／斜体＞
 
-\q[���ݒ肷��,�F�_�C�A���O�Ђ炭]
-\q[�����ǂ�,���j���[]\_q
+\q[◆設定する,色ダイアログひらく]
+\q[◆もどる,メニュー]\_q
 
-���F�_�C�A���O�Ђ炭
-�iOnConfigClose�j\![enter,passivemode]\![open,dialog,color,--color=�i�̎�R�j �i�̎�G�j �i�̎�B�j,--id=TextColor]
-�����͎�t��SD	TextColor
+＊色ダイアログひらく
+（OnConfigClose）\![enter,passivemode]\![open,dialog,color,--color=（歌字R） （歌字G） （歌字B）,--id=TextColor]
+＄入力受付中SD	TextColor
 
-��OnSystemDialog
-��On�i�q�P�j	�i�ϐ��u���͎�t��SD�v�̑��݁j==1
-��OnSystemDialogCancel
-��On�i�q�P�jCancel	�i�ϐ��u���͎�t��SD�v�̑��݁j==1
+＊OnSystemDialog
+＞On（Ｒ１）	（変数「入力受付中SD」の存在）==1
+＊OnSystemDialogCancel
+＞On（Ｒ１）Cancel	（変数「入力受付中SD」の存在）==1
 
-��OnTextColor
-�����͎�t��SD	
-���̎�R	�isplit�A�i�q�Q�j�A,�j
-���̎�R	�i�r�O�j
-���̎�G	�i�r�P�j
-���̎�B	�i�r�Q�j
+＊OnTextColor
+＄入力受付中SD	
+＄歌字R	（split、（Ｒ２）、,）
+＄歌字R	（Ｓ０）
+＄歌字G	（Ｓ１）
+＄歌字B	（Ｓ２）
 \![leave,passivemode]
-�������F�ݒ�
+＞文字色設定
 
-��OnTextColorCancel
-�����͎�t��SD	
+＊OnTextColorCancel
+＄入力受付中SD	
 \![leave,passivemode]
-�������F�ݒ�
+＞文字色設定
 
 
-��OnScopeChangeCall	�i�ϐ��u�X�R�[�v�؂芷�����v�̑��݁j==1
-���X�R�[�v�؂芷����	
-��ConfigComment	�b�Ґ؂芷�����̔����s�𖳂��ɐݒ肵�܂����B
-�����j���[
-��OnScopeChangeCall	�i�ϐ��u�X�R�[�v�؂芷�����v�̑��݁j==0
-���X�R�[�v�؂芷����	\n[half]
-��ConfigComment	�b�Ґ؂芷�����̔����s��L��ɐݒ肵�܂����B
-�����j���[
+＊OnScopeChangeCall	（変数「スコープ切り換え時」の存在）==1
+＄スコープ切り換え時	
+＄ConfigComment	話者切り換え時の半改行を無しに設定しました。
+＞メニュー
+＊OnScopeChangeCall	（変数「スコープ切り換え時」の存在）==0
+＄スコープ切り換え時	\n[half]
+＄ConfigComment	話者切り換え時の半改行を有りに設定しました。
+＞メニュー
 
 
 
-��OnSelectTalkONOFF	�i�I�����g�[�N�ۃt���O�j==0
-���I�����g�[�N�ۃt���O	1
-��ConfigComment	�I�������g�[�N���o�����܂��B
-�����j���[
-��OnSelectTalkONOFF	�i�I�����g�[�N�ۃt���O�j==1
-���I�����g�[�N�ۃt���O	0
-��ConfigComment	�I�������g�[�N���o�������܂���B
-�����j���[
+＊OnSelectTalkONOFF	（選択肢トーク可否フラグ）==0
+＄選択肢トーク可否フラグ	1
+＄ConfigComment	選択肢つきトークが出現します。
+＞メニュー
+＊OnSelectTalkONOFF	（選択肢トーク可否フラグ）==1
+＄選択肢トーク可否フラグ	0
+＄ConfigComment	選択肢つきトークを出現させません。
+＞メニュー
 

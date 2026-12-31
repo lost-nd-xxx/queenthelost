@@ -1,3 +1,4 @@
+charset,UTF-8
 descript
 {
 version,1
@@ -86,7 +87,7 @@ element4,overlay,surface0133.png,0,0
 element5,overlay,surface0141.png,0,0
 }
 
-//\0‘‹•Â‚¶
+//\0çª“é–‰ã˜
 
 surface20
 {
@@ -100,7 +101,7 @@ animation0.pattern4,base,164,25
 animation0.pattern5,base,1001,25
 }
 
-//\0‘‹ŠJ‚«
+//\0çª“é–‹ã
 surface21
 {
 animation0.interval,runonce
@@ -111,7 +112,7 @@ animation0.pattern3,base,161,25
 animation0.pattern4,base,160,25
 }
 
-//\0•¶šƒAƒjƒ
+//\0æ–‡å­—ã‚¢ãƒ‹ãƒ¡
 
 surface25
 {
@@ -167,7 +168,7 @@ element1,overlay,surface0211.png,0,0
 element2,overlay,surface0220.png,0,0
 }
 
-//\1‘‹•Â‚¶
+//\1çª“é–‰ã˜
 
 surface30
 {
@@ -181,7 +182,7 @@ animation0.pattern4,base,234,25
 animation0.pattern5,base,1000,25
 }
 
-//\1‘‹ŠJ‚«
+//\1çª“é–‹ã
 surface31
 {
 animation0.interval,runonce
@@ -194,8 +195,8 @@ animation0.pattern4,base,230,25
 
 
 
-//“–‚½‚è”»’è
-//è
+//å½“ãŸã‚Šåˆ¤å®š
+//æ‰‹
 surface0, surface5, surface6, surface7, surface9, surface21
 {
 collision0,114,247,139,286,hand
@@ -209,7 +210,7 @@ surface3, surface4, surface8
 {
 collision0,216,209,246,235,hand
 }
-//èù
+//æ‰‹éŒ 
 surface0, surface5, surface6, surface7, surface9, surface21
 {
 collision7,123,235,155,255,cuffs
@@ -222,7 +223,7 @@ surface3, surface4, surface8
 {
 collision7,205,211,215,235,cuffs
 }
-//‘¼
+//ä»–
 surface0, surface1, surface2, surface3, surface4, surface5, surface6, surface7, surface8, surface9, surface21
 {
 collision2,173,46,201,72,ear
@@ -230,7 +231,7 @@ collision3,268,46,290,67,ear
 collision4,209,43,259,66,head
 collision5,228,113,240,122,mouth
 collision6,208,173,262,210,bust
-collision8,200,319,277,363,•G
+collision8,200,319,277,363,è†
 }
 
 surface10, surface11, surface12, surface13, surface31
@@ -238,7 +239,7 @@ surface10, surface11, surface12, surface13, surface31
 collision0,0,0,173,149,kato
 }
 
-//‚Ü‚Î‚½‚«ƒAƒjƒ
+//ã¾ã°ãŸãã‚¢ãƒ‹ãƒ¡
 surface0, surface1, surface2, surface1003
 {
 animation0.interval,random,9
@@ -255,7 +256,7 @@ animation0.pattern1,overlayfast,122,50,0,0
 animation0.pattern2,overlayfast,-1,50,0,0
 }
 
-//ŒûƒpƒNƒAƒjƒ ‚¢‚Á‚½‚ñ••ˆó
+//å£ãƒ‘ã‚¯ã‚¢ãƒ‹ãƒ¡ ã„ã£ãŸã‚“å°å°
 //surface0, surface3, surface4, surface5, surface6, surface8, surface1002, surface1003
 //{
 //animation2.interval,talk

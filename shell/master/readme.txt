@@ -1,5 +1,5 @@
-�ɂ�����Ɉ˗����ĕ`���Ă��������܂����B
+にせさんに依頼して描いていただきました。
 http://albireo.watson.jp/
 
-�ꕔ�摜�ɃX�p�i����̈ȉ��̑f�ނ��g�p�����Ă��������܂����B
+一部画像にスパナさんの以下の素材を使用させていただきました。
 http://www.pixiv.net/member_illust.php?mode=medium&illust_id=3893790
